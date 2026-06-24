@@ -83,15 +83,15 @@ def test_svc_urllib(source_path, target_path, output_path="converted.wav",
 
 if __name__ == "__main__":
     # 示例调用（请根据实际情况修改文件路径）
-    sourceFileName = "zly_wdm_1min"
+    sourceFileName = "Trump"
     targetFileName = "SYZ"
     test_svc_urllib(
         source_path=f"./testData/{sourceFileName}.wav",
-        target_path=f"./testData/{targetFileName}.wav",
-        output_path=f"./{sourceFileName}_{targetFileName}1.wav",   # 可修改为 /tmp/converted.wav 测试
+        target_path=f"./testData/{targetFileName}.WAV",
+        output_path=f"/tmp/{sourceFileName}_{targetFileName}.wav",   # 可修改为 /tmp/converted.wav 测试
         steps=50, length_adj=1.0, cfg_rate=0.7,
         auto_f0=True, shift=0,
-        api_url = "http://117.50.34.186:8116/convert"
+        api_url="http://127.0.0.1:8116/convert"
     )
     # git clone https://github.com/Plachtaa/seed-vc.git
     # nohup python -u svc_api.py >svc.log 2>&1 &

@@ -24,7 +24,7 @@ from modules.commons import *
 from modules.rmvpe import RMVPE
 from modules.campplus.DTDNN import CAMPPlus
 from modules.audio import mel_spectrogram
-from hf_utils import load_custom_model_from_hf
+from hf_utils import load_custom_model_from_hf, _local_files_only
 from transformers import AutoFeatureExtractor, WhisperModel
 
 class SVCService:
@@ -140,7 +140,7 @@ class SVCService:
                 bigvgan_name,
                 use_cuda_kernel=False,
                 cache_dir="./checkpoints/hf_cache",
-                local_files_only=True,
+                local_files_only=_local_files_only(),
             )
             bigvgan_model.remove_weight_norm()
             bigvgan_model = bigvgan_model.eval().to(self.device)
@@ -175,13 +175,13 @@ class SVCService:
                 whisper_name,
                 torch_dtype=torch.float16,
                 cache_dir="./checkpoints/hf_cache",
-                local_files_only=True,
+                local_files_only=_local_files_only(),
             ).to(self.device)
             del whisper_model.decoder  # 只使用 encoder
             whisper_feature_extractor = AutoFeatureExtractor.from_pretrained(
                 whisper_name,
                 cache_dir="./checkpoints/hf_cache",
-                local_files_only=True,
+                local_files_only=_local_files_only(),
             )
 
             def semantic_fn(waves_16k):
@@ -208,12 +208,12 @@ class SVCService:
             hubert_feature_extractor = Wav2Vec2FeatureExtractor.from_pretrained(
                 hubert_model_name,
                 cache_dir="./checkpoints/hf_cache",
-                local_files_only=True,
+                local_files_only=_local_files_only(),
             )
             hubert_model = HubertModel.from_pretrained(
                 hubert_model_name,
                 cache_dir="./checkpoints/hf_cache",
-                local_files_only=True,
+                local_files_only=_local_files_only(),
             ).to(self.device).eval().half()
 
             def semantic_fn(waves_16k):
@@ -232,12 +232,12 @@ class SVCService:
             wav2vec_feature_extractor = Wav2Vec2FeatureExtractor.from_pretrained(
                 model_name,
                 cache_dir="./checkpoints/hf_cache",
-                local_files_only=True,
+                local_files_only=_local_files_only(),
             )
             wav2vec_model = Wav2Vec2Model.from_pretrained(
                 model_name,
                 cache_dir="./checkpoints/hf_cache",
-                local_files_only=True,
+                local_files_only=_local_files_only(),
             ).to(self.device).eval().half()
             wav2vec_model.encoder.layers = wav2vec_model.encoder.layers[:output_layer]
 
