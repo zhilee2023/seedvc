@@ -14,7 +14,7 @@ import torchaudio
 import librosa
 import yaml
 from fastapi import FastAPI, BackgroundTasks, UploadFile, File, Form, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 import uvicorn
 import shutil
 
@@ -451,6 +451,11 @@ async def startup_event():
     global svc_service
     svc_service = SVCService()
     print("Service started. Models loaded.")
+
+@app.get("/", include_in_schema=False)
+async def root():
+    """根路径重定向到交互式文档页，避免 404"""
+    return RedirectResponse(url="/docs")
 
 @app.post("/convert")
 async def convert(
