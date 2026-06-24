@@ -524,7 +524,7 @@ def get_local_ip():
 
 if __name__ == "__main__":
     local_ip = get_local_ip()
-    port = 8116
+    port = int(os.getenv("PORT", "8116"))
     print(f"Seed-VC API 服务已启动")
     print(f"本地访问: http://127.0.0.1:{port}")
     print(f"远程访问: http://{local_ip}:{port}")
